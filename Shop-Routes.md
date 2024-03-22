@@ -6,7 +6,7 @@ The following endpoints are related to the shop and allow you to get, buy and se
 <details open>
 <summary>Gets the shop items based on an optionally passed filter.</summary>
 
-```plaintext
+```cli
 GET /api/v1/shop
 ```
 
@@ -18,7 +18,7 @@ The currently supported filters are:
 
 ## Example requests
 - Get all shop items
-```shell
+```console
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
@@ -26,9 +26,8 @@ curl --request GET \
 --data '{"filter":{"type":"HeadArmor"},"page": 1,"pageSize":1}'
 ```
 
-
 - Get the second page of all items, with max 25 items per page.
-```shell
+```console
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
@@ -37,7 +36,7 @@ curl --request GET \
 ```
 
 - Gets all items with type 'head armor'
-```shell
+```console
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
@@ -46,7 +45,7 @@ curl --request GET \
 ```
 
 - Gets the first 100 items with subtype body_armor
-```shell
+```console
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
