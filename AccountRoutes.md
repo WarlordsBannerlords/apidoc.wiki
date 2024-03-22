@@ -22,14 +22,14 @@ Gets all the accounts stored in the database.
 GET /api/v1/accounts
 ```
 
-### Example request
+#### Example request
 
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts"
 ```
 
-### Example response
+#### Example response
 
 ```json
 [
@@ -93,7 +93,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
 ]
 ```
 
-### Response codes
+#### Response codes
 
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
@@ -108,20 +108,20 @@ Gets an account from the database by its unique id.
 GET /api/v1/accounts/:id
 ```
 
-### URL parameters
+#### URL parameters
 
 | Attribute | Type   | Required | Description              |
 |-----------|--------|----------|--------------------------|
 | `id`      | string | Yes      | Unique id of the account |
 
-### Example request
+#### Example request
 
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/<accountId>"
 ```
 
-### Example response
+#### Example response
 
 ```json
 {
@@ -182,7 +182,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-### Response codes
+#### Response codes
 
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
@@ -197,20 +197,20 @@ Gets an account from the database by its platform key.
 GET /api/v1/accounts/key/:key
 ```
 
-### URL parameters
+#### URL parameters
 
 | Attribute | Type   | Required | Description                 |
 |-----------|--------|----------|-----------------------------|
 | `key`     | string | Yes      | Platform key of the account |
 
-### Example request
+#### Example request
 
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/key/<accountKey>"
 ```
 
-### Example response
+#### Example response
 
 ```json
 {
@@ -271,7 +271,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-### Response codes
+#### Response codes
 
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
@@ -286,20 +286,20 @@ Gets an account's active character, using the account's unique id.
 GET /api/v1/accounts/:id/characters/active
 ```
 
-### URL parameters
+#### URL parameters
 
 | Attribute | Type   | Required | Description              |
 |-----------|--------|----------|--------------------------|
 | `id`      | string | Yes      | Unique id of the account |
 
-### Example request
+#### Example request
 
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/<accountId>/characters/active"
 ```
 
-### Example response
+#### Example response
 
 ```json
 {
@@ -347,7 +347,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-### Response codes
+#### Response codes
 
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
@@ -363,14 +363,14 @@ If successful, the account's active character is returned.
 PUT /api/v1/accounts/:id/characters/active
 ```
 
-### Parameters
+#### Parameters
 
 | Position | Attribute     | Type   | Required | Description                           |
 |----------|---------------|--------|----------|---------------------------------------|
 | Path     | `id`          | string | Yes      | Unique id of the account              |
 | Body     | `characterId` | string | Yes      | Unique id of the new active character |
 
-### Example request
+#### Example request
 
 ```shell
 curl --request PUT \
@@ -380,7 +380,7 @@ curl --request PUT \
 --data '{ "characterId":"<characterId>" }'
 ```
 
-### Example response
+#### Example response
 
 ```json
 {
@@ -428,7 +428,7 @@ curl --request PUT \
 }
 ```
 
-### Response codes
+#### Response codes
 
 - `200: OK` if successful.
 - `400: Bad Request` if request fails.
@@ -443,13 +443,13 @@ Gets the clan associated with an account.
 GET /api/v1/accounts/:id/clan
 ```
 
-### Parameters
+#### Parameters
 
 | Position | Attribute | Type   | Required | Description              |
 |----------|-----------|--------|----------|--------------------------|
 | Path     | `id`      | string | Yes      | Unique id of the account |
 
-### Example request
+#### Example request
 
 ```shell
 curl --request GET \
@@ -457,7 +457,7 @@ curl --request GET \
 --url "http://212.125.27.119:1323/api/v1/accounts/<AccountId>/clan"
 ```
 
-### Example response
+#### Example response
 
 ```json
 {
@@ -489,7 +489,7 @@ curl --request GET \
 }
 ```
 
-### Response codes
+#### Response codes
 
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
