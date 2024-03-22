@@ -11,14 +11,15 @@ The following endpoints are related to the shop and allow you to get, buy and se
 <details open>
 <summary>Gets the shop items based on an optionally passed filter.</summary>
 
+```plaintext
+GET /api/v1/shop
+```
+
 The endpoint also support optional pagination.  
 The currently supported filters are:
 - type
 - subtype
 
-```plaintext
-GET /api/v1/shop
-```
 
 ### Example requests
 - Get all shop items
