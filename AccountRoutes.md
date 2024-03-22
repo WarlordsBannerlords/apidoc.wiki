@@ -1,0 +1,495 @@
+# Account routes
+
+> - 2024-03-10: Documentation Added.
+
+The following endpoints are related to accounts and will generally require the account's id (database unique id) or the
+account's key (steam/epic/xbox key).
+
+- [Get accounts](#get-accounts)
+- [Get account by ID](#get-account-by-id)
+- [Get account by Key](#get-account-by-key)
+- [Get active character](#get-active-character)
+- [Set active character](#set-active-character)
+- [Get account clan](#get-account-clan)
+
+## Get accounts
+
+> - 2024-03-10: Documentation Added.
+
+Gets all the accounts stored in the database.
+
+```plaintext
+GET /api/v1/accounts
+```
+
+### Example request
+
+```shell
+curl --header "Authorization: Bearer <JWT Token>" \
+--url "http://212.125.27.119:1323/api/v1/accounts"
+```
+
+### Example response
+
+```json
+[
+  {
+    "id": "123abc456def",
+    "key": "987654321",
+    "name": "AccountName",
+    "platform": "steam",
+    "avatar": "https://avatars.steamstatic.com/8f9s6d9v89f6s9.jpg",
+    "balance": 1337,
+    "activeCharacter": "9s7f5f98s7fg5s8",
+    "role": "user",
+    "characters": [
+      {
+        "id": "9s7f5f98s7fg5s8",
+        "name": "CharacterName",
+        "statistics": {
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0
+        },
+        "attributes": {
+          "strength": 21,
+          "agility": 15
+        },
+        "skills": {
+          "ironflesh": 7,
+          "power_strike": 7,
+          "power_draw": 0,
+          "reloading": 0,
+          "shield": 0,
+          "athletics": 3,
+          "riding": 0,
+          "training": 5
+        },
+        "proficiencies": {
+          "one_handed": 10,
+          "two_handed": 0,
+          "polearms": 5,
+          "archery": 0,
+          "throwing": 0,
+          "crossbows": 0
+        },
+        "inventory": {
+          "head_item": "default_head",
+          "shoulder_item": "default_shoulder",
+          "body_item": "default_body",
+          "foot_item": "default_foot",
+          "hand_item": "default_hand",
+          "equipped_item1": "default_equipped1",
+          "equipped_item2": "default_equipped2",
+          "equipped_item3": "default_equipped3",
+          "equipped_item4": "default_equipped4",
+          "equipped_item5": "default_equipped5"
+        }
+      },
+      {}
+    ]
+  },
+  {}
+]
+```
+
+### Response codes
+
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+## Get account by id
+
+> - 2024-03-10: Documentation Added.
+
+Gets an account from the database by its unique id.
+
+```plaintext
+GET /api/v1/accounts/:id
+```
+
+### URL parameters
+
+| Attribute | Type   | Required | Description              |
+|-----------|--------|----------|--------------------------|
+| `id`      | string | Yes      | Unique id of the account |
+
+### Example request
+
+```shell
+curl --header "Authorization: Bearer <JWT Token>" \
+--url "http://212.125.27.119:1323/api/v1/accounts/<accountId>"
+```
+
+### Example response
+
+```json
+{
+  "id": "123abc456def",
+  "key": "987654321",
+  "name": "AccountName",
+  "platform": "steam",
+  "avatar": "https://avatars.steamstatic.com/8f9s6d9v89f6s9.jpg",
+  "balance": 1337,
+  "activeCharacter": "9s7f5f98s7fg5s8",
+  "role": "user",
+  "characters": [
+    {
+      "id": "9s7f5f98s7fg5s8",
+      "name": "CharacterName",
+      "statistics": {
+        "kills": 0,
+        "deaths": 0,
+        "assists": 0
+      },
+      "attributes": {
+        "strength": 21,
+        "agility": 15
+      },
+      "skills": {
+        "ironflesh": 7,
+        "power_strike": 7,
+        "power_draw": 0,
+        "reloading": 0,
+        "shield": 0,
+        "athletics": 3,
+        "riding": 0,
+        "training": 5
+      },
+      "proficiencies": {
+        "one_handed": 10,
+        "two_handed": 0,
+        "polearms": 5,
+        "archery": 0,
+        "throwing": 0,
+        "crossbows": 0
+      },
+      "inventory": {
+        "head_item": "default_head",
+        "shoulder_item": "default_shoulder",
+        "body_item": "default_body",
+        "foot_item": "default_foot",
+        "hand_item": "default_hand",
+        "equipped_item1": "default_equipped1",
+        "equipped_item2": "default_equipped2",
+        "equipped_item3": "default_equipped3",
+        "equipped_item4": "default_equipped4",
+        "equipped_item5": "default_equipped5"
+      }
+    },
+    {}
+  ]
+}
+```
+
+### Response codes
+
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+## Get account by key
+
+> - 2024-03-10: Documentation Added.
+
+Gets an account from the database by its platform key.
+
+```plaintext
+GET /api/v1/accounts/key/:key
+```
+
+### URL parameters
+
+| Attribute | Type   | Required | Description                 |
+|-----------|--------|----------|-----------------------------|
+| `key`     | string | Yes      | Platform key of the account |
+
+### Example request
+
+```shell
+curl --header "Authorization: Bearer <JWT Token>" \
+--url "http://212.125.27.119:1323/api/v1/accounts/key/<accountKey>"
+```
+
+### Example response
+
+```json
+{
+  "id": "123abc456def",
+  "key": "987654321",
+  "name": "AccountName",
+  "platform": "steam",
+  "avatar": "https://avatars.steamstatic.com/8f9s6d9v89f6s9.jpg",
+  "balance": 1337,
+  "activeCharacter": "9s7f5f98s7fg5s8",
+  "role": "user",
+  "characters": [
+    {
+      "id": "9s7f5f98s7fg5s8",
+      "name": "CharacterName",
+      "statistics": {
+        "kills": 0,
+        "deaths": 0,
+        "assists": 0
+      },
+      "attributes": {
+        "strength": 21,
+        "agility": 15
+      },
+      "skills": {
+        "ironflesh": 7,
+        "power_strike": 7,
+        "power_draw": 0,
+        "reloading": 0,
+        "shield": 0,
+        "athletics": 3,
+        "riding": 0,
+        "training": 5
+      },
+      "proficiencies": {
+        "one_handed": 10,
+        "two_handed": 0,
+        "polearms": 5,
+        "archery": 0,
+        "throwing": 0,
+        "crossbows": 0
+      },
+      "inventory": {
+        "head_item": "default_head",
+        "shoulder_item": "default_shoulder",
+        "body_item": "default_body",
+        "foot_item": "default_foot",
+        "hand_item": "default_hand",
+        "equipped_item1": "default_equipped1",
+        "equipped_item2": "default_equipped2",
+        "equipped_item3": "default_equipped3",
+        "equipped_item4": "default_equipped4",
+        "equipped_item5": "default_equipped5"
+      }
+    },
+    {}
+  ]
+}
+```
+
+### Response codes
+
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+## Get active character
+
+> - 2024-03-10: Documentation Added.
+
+Gets an account's active character, using the account's unique id.
+
+```plaintext
+GET /api/v1/accounts/:id/characters/active
+```
+
+### URL parameters
+
+| Attribute | Type   | Required | Description              |
+|-----------|--------|----------|--------------------------|
+| `id`      | string | Yes      | Unique id of the account |
+
+### Example request
+
+```shell
+curl --header "Authorization: Bearer <JWT Token>" \
+--url "http://212.125.27.119:1323/api/v1/accounts/<accountId>/characters/active"
+```
+
+### Example response
+
+```json
+{
+  "id": "9s7f5f98s7fg5s8",
+  "name": "CharacterName",
+  "statistics": {
+    "kills": 0,
+    "deaths": 0,
+    "assists": 0
+  },
+  "attributes": {
+    "strength": 21,
+    "agility": 15
+  },
+  "skills": {
+    "ironflesh": 7,
+    "power_strike": 7,
+    "power_draw": 0,
+    "reloading": 0,
+    "shield": 0,
+    "athletics": 3,
+    "riding": 0,
+    "training": 5
+  },
+  "proficiencies": {
+    "one_handed": 10,
+    "two_handed": 0,
+    "polearms": 5,
+    "archery": 0,
+    "throwing": 0,
+    "crossbows": 0
+  },
+  "inventory": {
+    "head_item": "default_head",
+    "shoulder_item": "default_shoulder",
+    "body_item": "default_body",
+    "foot_item": "default_foot",
+    "hand_item": "default_hand",
+    "equipped_item1": "default_equipped1",
+    "equipped_item2": "default_equipped2",
+    "equipped_item3": "default_equipped3",
+    "equipped_item4": "default_equipped4",
+    "equipped_item5": "default_equipped5"
+  }
+}
+```
+
+### Response codes
+
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+## Set active character
+
+> - 2024-03-10: Documentation Added.
+
+Sets an account's active character, using the account and character unique ids.
+If successful, the account's active character is returned.
+
+```plaintext
+PUT /api/v1/accounts/:id/characters/active
+```
+
+### Parameters
+
+| Position | Attribute     | Type   | Required | Description                           |
+|----------|---------------|--------|----------|---------------------------------------|
+| Path     | `id`          | string | Yes      | Unique id of the account              |
+| Body     | `characterId` | string | Yes      | Unique id of the new active character |
+
+### Example request
+
+```shell
+curl --request PUT \
+--header "Authorization: Bearer <JWT Token>" \
+--header "Content-Type: application/json" \
+--url "http://212.125.27.119:1323/api/v1/accounts/<AccountId>/characters/active" \
+--data '{ "characterId":"<characterId>" }'
+```
+
+### Example response
+
+```json
+{
+  "id": "9s7f5f98s7fg5s8",
+  "name": "CharacterName",
+  "statistics": {
+    "kills": 0,
+    "deaths": 0,
+    "assists": 0
+  },
+  "attributes": {
+    "strength": 21,
+    "agility": 15
+  },
+  "skills": {
+    "ironflesh": 7,
+    "power_strike": 7,
+    "power_draw": 0,
+    "reloading": 0,
+    "shield": 0,
+    "athletics": 3,
+    "riding": 0,
+    "training": 5
+  },
+  "proficiencies": {
+    "one_handed": 10,
+    "two_handed": 0,
+    "polearms": 5,
+    "archery": 0,
+    "throwing": 0,
+    "crossbows": 0
+  },
+  "inventory": {
+    "head_item": "default_head",
+    "shoulder_item": "default_shoulder",
+    "body_item": "default_body",
+    "foot_item": "default_foot",
+    "hand_item": "default_hand",
+    "equipped_item1": "default_equipped1",
+    "equipped_item2": "default_equipped2",
+    "equipped_item3": "default_equipped3",
+    "equipped_item4": "default_equipped4",
+    "equipped_item5": "default_equipped5"
+  }
+}
+```
+
+### Response codes
+
+- `200: OK` if successful.
+- `400: Bad Request` if request fails.
+
+## Get account clan
+
+> - 2024-03-10: Documentation Added.
+
+Gets the clan associated with an account.
+
+```plaintext
+GET /api/v1/accounts/:id/clan
+```
+
+### Parameters
+
+| Position | Attribute | Type   | Required | Description              |
+|----------|-----------|--------|----------|--------------------------|
+| Path     | `id`      | string | Yes      | Unique id of the account |
+
+### Example request
+
+```shell
+curl --request GET \
+--header "Authorization: Bearer <JWT Token>" \
+--url "http://212.125.27.119:1323/api/v1/accounts/<AccountId>/clan"
+```
+
+### Example response
+
+```json
+{
+  "id": "65dc6c825c6e764",
+  "settings": {
+    "taxRate": 0,
+    "region": "Global",
+    "joinType": "Open",
+    "name": "drake",
+    "tag": "DRK",
+    "description": "New Clan Description",
+    "bannerString": "New Clan Banner",
+    "colors": {
+      "primaryColor": "#000000",
+      "secondaryColor": "#000000"
+    }
+  },
+  "leaderId": "65d3ee5e9818b2ed9496d499",
+  "coLeaderIds": [
+    "65cfdfafe1fe95a8455264ca"
+  ],
+  "memberIds": [
+    "65d3ee5e9818b2ed9496d499",
+    "65cfdf83e1fe95a8455264c8"
+  ],
+  "requestIds": [],
+  "treasury": 201,
+  "famePoints": 0
+}
+```
+
+### Response codes
+
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
