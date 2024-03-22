@@ -11,5 +11,5 @@
 
 [comment]: # (Link references)
 
-[Account]:AccountRoutes
-[Shop]:ShopRoutes
+[Account]:Account-Routes
+[Shop]:Shop-Routes
