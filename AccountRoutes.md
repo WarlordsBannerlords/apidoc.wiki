@@ -22,7 +22,7 @@ Gets all the accounts stored in the database.
 GET /api/v1/accounts
 ```
 
-#### Example request
+<h3>Example request</h3>
 
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
