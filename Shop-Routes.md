@@ -1,5 +1,3 @@
-> - 2024-03-22: Documentation Added.
-
 The following endpoints are related to the shop and allow you to get, buy and sell items.
 
 - [Get shop items](#get-shop-items)
@@ -109,3 +107,6 @@ curl --request GET \
 > - 2024-03-23: Documentation Added.
 
 </details>
+
+#### Page History
+> - 2024-03-22: Documentation Added.
