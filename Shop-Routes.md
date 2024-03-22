@@ -18,7 +18,7 @@ The currently supported filters are:
 
 ## Example requests
 - Get all shop items
-```console
+```shell
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
@@ -27,7 +27,7 @@ curl --request GET \
 ```
 
 - Get the second page of all items, with max 25 items per page.
-```console
+```shell
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
@@ -36,7 +36,7 @@ curl --request GET \
 ```
 
 - Gets all items with type 'head armor'
-```console
+```shell
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
@@ -45,7 +45,7 @@ curl --request GET \
 ```
 
 - Gets the first 100 items with subtype body_armor
-```console
+```shell
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
