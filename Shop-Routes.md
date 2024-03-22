@@ -1,6 +1,7 @@
 The following endpoints are related to the shop and allow you to get, buy and sell items.
 
 - [Get shop items](#get-shop-items)
+- [Get shop item by id](#get-shop-item-by-id)
 
 # Get shop items
 <details open>
@@ -100,6 +101,53 @@ curl --request GET \
 - `200: OK` if successful.
 - `400: Bad Request` if the request body was invalid.
 - `500: Internal Server Error` if an issue occurred during the querying process.
+
+## History
+> - 2024-03-23: Documentation Added.
+
+</details>
+
+# Get shop item by id
+<details open>
+<summary>Gets an item, using its unique string identifier</summary>
+
+```cli
+GET /api/v1/shop/:item-id
+```
+
+## Example requests
+```shell
+curl --request GET \
+--header "Authorization: Bearer <JWT Token>" \
+--url "http://<HOST>:<PORT>/api/v1/shop/mp_mail_shoulders"
+```
+
+## Example response
+```json
+{
+  "id": "mp_mail_shoulders",
+  "name": "{=JkLoAelJ}Mail Shoulders",
+  "type": "Cape",
+  "subtype": "body_armor",
+  "value": 1,
+  "weight": 2.7,
+  "difficulty": "0",
+  "ItemComponent": {
+    "Armor": {
+      "body_armor": 11,
+      "material_type": "Chainmail"
+    }
+  },
+  "Flags": {
+    "UseTeamColor": true
+  },
+  "culture": "Culture.sturgia"
+}
+```
+
+## Response codes
+- `200: OK` if successful.
+- `500: Internal Server Error` if query fails.
 
 ## History
 > - 2024-03-23: Documentation Added.
