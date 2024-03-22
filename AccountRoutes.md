@@ -17,13 +17,9 @@ account's key (steam/epic/xbox key).
 <details open>
 <summary>Gets all the accounts stored in the database.</summary>
 
-### Endpoint
 ```plaintext
 GET /api/v1/accounts
 ```
-
-### History
-> - 2024-03-10: Documentation Added.
 
 ### Example request
 ```shell
@@ -97,30 +93,32 @@ curl --header "Authorization: Bearer <JWT Token>" \
 ### Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
+
+### History
+> - 2024-03-10: Documentation Added.
+
 </details>
 
 ## Get account by id
-
-> - 2024-03-10: Documentation Added.
-
-Gets an account from the database by its unique id.
+<details open>
+<summary>Gets an account from the database by its unique id.</summary>
 
 ```plaintext
 GET /api/v1/accounts/:id
 ```
 
-#### URL parameters
+### URL parameters
 | Attribute | Type   | Required | Description              |
 |-----------|--------|----------|--------------------------|
 | `id`      | string | Yes      | Unique id of the account |
 
-#### Example request
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/<accountId>"
 ```
 
-#### Example response
+### Example response
 ```json
 {
   "id": "123abc456def",
@@ -184,28 +182,31 @@ curl --header "Authorization: Bearer <JWT Token>" \
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
 
-## Get account by key
-
+### History
 > - 2024-03-10: Documentation Added.
 
-Gets an account from the database by its platform key.
+</details>
+
+## Get account by key
+<details open>
+<summary>Gets an account from the database by its platform key.</summary>
 
 ```plaintext
 GET /api/v1/accounts/key/:key
 ```
 
-#### URL parameters
+### URL parameters
 | Attribute | Type   | Required | Description                 |
 |-----------|--------|----------|-----------------------------|
 | `key`     | string | Yes      | Platform key of the account |
 
-#### Example request
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/key/<accountKey>"
 ```
 
-#### Example response
+### Example response
 ```json
 {
   "id": "123abc456def",
@@ -265,32 +266,35 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-#### Response codes
+### Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
 
-## Get active character
-
+### History
 > - 2024-03-10: Documentation Added.
 
-Gets an account's active character, using the account's unique id.
+</details>
+
+## Get active character
+<details open>
+<summary>Gets an account's active character, using the account's unique id.</summary>
 
 ```plaintext
 GET /api/v1/accounts/:id/characters/active
 ```
 
-#### URL parameters
+### URL parameters
 | Attribute | Type   | Required | Description              |
 |-----------|--------|----------|--------------------------|
 | `id`      | string | Yes      | Unique id of the account |
 
-#### Example request
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/<accountId>/characters/active"
 ```
 
-#### Example response
+### Example response
 ```json
 {
   "id": "9s7f5f98s7fg5s8",
@@ -337,28 +341,31 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-#### Response codes
+### Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
 
-## Set active character
-
+### History
 > - 2024-03-10: Documentation Added.
 
-Sets an account's active character, using the account and character unique ids.
-If successful, the account's active character is returned.
+</details>
+
+## Set active character
+<details open>
+<summary>Sets an account's active character, using the account and character unique ids.
+If successful, the account's active character is returned.</summary>
 
 ```plaintext
 PUT /api/v1/accounts/:id/characters/active
 ```
 
-#### Parameters
+### Parameters
 | Position | Attribute     | Type   | Required | Description                           |
 |----------|---------------|--------|----------|---------------------------------------|
 | Path     | `id`          | string | Yes      | Unique id of the account              |
 | Body     | `characterId` | string | Yes      | Unique id of the new active character |
 
-#### Example request
+### Example request
 ```shell
 curl --request PUT \
 --header "Authorization: Bearer <JWT Token>" \
@@ -367,7 +374,7 @@ curl --request PUT \
 --data '{ "characterId":"<characterId>" }'
 ```
 
-#### Example response
+### Example response
 ```json
 {
   "id": "9s7f5f98s7fg5s8",
@@ -414,33 +421,36 @@ curl --request PUT \
 }
 ```
 
-#### Response codes
+### Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if request fails.
 
-## Get account clan
-
+### History
 > - 2024-03-10: Documentation Added.
 
-Gets the clan associated with an account.
+</details>
+
+## Get account clan
+<details open>
+<summary>Gets the clan associated with an account.</summary>
 
 ```plaintext
 GET /api/v1/accounts/:id/clan
 ```
 
-#### Parameters
+### Parameters
 | Position | Attribute | Type   | Required | Description              |
 |----------|-----------|--------|----------|--------------------------|
 | Path     | `id`      | string | Yes      | Unique id of the account |
 
-#### Example request
+### Example request
 ```shell
 curl --request GET \
 --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/<AccountId>/clan"
 ```
 
-#### Example response
+### Example response
 ```json
 {
   "id": "65dc6c825c6e764",
@@ -471,6 +481,9 @@ curl --request GET \
 }
 ```
 
-#### Response codes
+### Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
+
+### History
+> - 2024-03-10: Documentation Added.
