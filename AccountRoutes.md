@@ -178,7 +178,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-#### Response codes
+### Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
 
