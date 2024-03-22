@@ -2,8 +2,7 @@ The following endpoints are related to the shop and allow you to get, buy and se
 
 - [Get shop items](#get-shop-items)
 
-
-## Get shop items
+# Get shop items
 <details open>
 <summary>Gets the shop items based on an optionally passed filter.</summary>
 
@@ -17,7 +16,7 @@ The currently supported filters are:
 - subtype
 
 
-### Example requests
+## Example requests
 - Get all shop items
 ```shell
 curl --request GET \
@@ -55,7 +54,7 @@ curl --request GET \
 --data '{"filter": {"subtype": "body_armor"}, "page": 1}'
 ```
 
-### Example response
+## Example response
 ```json
 [
   {
@@ -98,15 +97,15 @@ curl --request GET \
 ]
 ```
 
-### Response codes
+## Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if the request body was invalid.
 - `500: Internal Server Error` if an issue occurred during the querying process.
 
-### History
+## History
 > - 2024-03-23: Documentation Added.
 
 </details>
 
-#### Page History
+# Page History
 > - 2024-03-22: Documentation Added.
