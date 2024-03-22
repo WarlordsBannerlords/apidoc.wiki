@@ -12,25 +12,26 @@ account's key (steam/epic/xbox key).
 - [Set active character](#set-active-character)
 - [Get account clan](#get-account-clan)
 
+
 ## Get accounts
+<details open>
+<summary>Gets all the accounts stored in the database.</summary>
 
-> - 2024-03-10: Documentation Added.
-
-Gets all the accounts stored in the database.
-
+### Endpoint
 ```plaintext
 GET /api/v1/accounts
 ```
 
-<h3>Example request</h3>
+### History
+> - 2024-03-10: Documentation Added.
 
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts"
 ```
 
-#### Example response
-
+### Example response
 ```json
 [
   {
@@ -93,10 +94,10 @@ curl --header "Authorization: Bearer <JWT Token>" \
 ]
 ```
 
-#### Response codes
-
+### Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
+</details>
 
 ## Get account by id
 
@@ -109,20 +110,17 @@ GET /api/v1/accounts/:id
 ```
 
 #### URL parameters
-
 | Attribute | Type   | Required | Description              |
 |-----------|--------|----------|--------------------------|
 | `id`      | string | Yes      | Unique id of the account |
 
 #### Example request
-
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/<accountId>"
 ```
 
 #### Example response
-
 ```json
 {
   "id": "123abc456def",
@@ -183,7 +181,6 @@ curl --header "Authorization: Bearer <JWT Token>" \
 ```
 
 #### Response codes
-
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
 
@@ -198,20 +195,17 @@ GET /api/v1/accounts/key/:key
 ```
 
 #### URL parameters
-
 | Attribute | Type   | Required | Description                 |
 |-----------|--------|----------|-----------------------------|
 | `key`     | string | Yes      | Platform key of the account |
 
 #### Example request
-
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/key/<accountKey>"
 ```
 
 #### Example response
-
 ```json
 {
   "id": "123abc456def",
@@ -272,7 +266,6 @@ curl --header "Authorization: Bearer <JWT Token>" \
 ```
 
 #### Response codes
-
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
 
@@ -287,20 +280,17 @@ GET /api/v1/accounts/:id/characters/active
 ```
 
 #### URL parameters
-
 | Attribute | Type   | Required | Description              |
 |-----------|--------|----------|--------------------------|
 | `id`      | string | Yes      | Unique id of the account |
 
 #### Example request
-
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://212.125.27.119:1323/api/v1/accounts/<accountId>/characters/active"
 ```
 
 #### Example response
-
 ```json
 {
   "id": "9s7f5f98s7fg5s8",
@@ -348,7 +338,6 @@ curl --header "Authorization: Bearer <JWT Token>" \
 ```
 
 #### Response codes
-
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
 
@@ -364,14 +353,12 @@ PUT /api/v1/accounts/:id/characters/active
 ```
 
 #### Parameters
-
 | Position | Attribute     | Type   | Required | Description                           |
 |----------|---------------|--------|----------|---------------------------------------|
 | Path     | `id`          | string | Yes      | Unique id of the account              |
 | Body     | `characterId` | string | Yes      | Unique id of the new active character |
 
 #### Example request
-
 ```shell
 curl --request PUT \
 --header "Authorization: Bearer <JWT Token>" \
@@ -381,7 +368,6 @@ curl --request PUT \
 ```
 
 #### Example response
-
 ```json
 {
   "id": "9s7f5f98s7fg5s8",
@@ -429,7 +415,6 @@ curl --request PUT \
 ```
 
 #### Response codes
-
 - `200: OK` if successful.
 - `400: Bad Request` if request fails.
 
@@ -444,13 +429,11 @@ GET /api/v1/accounts/:id/clan
 ```
 
 #### Parameters
-
 | Position | Attribute | Type   | Required | Description              |
 |----------|-----------|--------|----------|--------------------------|
 | Path     | `id`      | string | Yes      | Unique id of the account |
 
 #### Example request
-
 ```shell
 curl --request GET \
 --header "Authorization: Bearer <JWT Token>" \
@@ -458,7 +441,6 @@ curl --request GET \
 ```
 
 #### Example response
-
 ```json
 {
   "id": "65dc6c825c6e764",
@@ -490,6 +472,5 @@ curl --request GET \
 ```
 
 #### Response codes
-
 - `200: OK` if successful.
 - `400: Bad Request` if query fails.
