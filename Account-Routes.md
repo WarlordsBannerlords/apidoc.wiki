@@ -95,7 +95,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
 
 </details>
 
-## Get account by id
+# Get account by id
 <details open>
 <summary>Gets an account from the database by its unique id.</summary>
 
