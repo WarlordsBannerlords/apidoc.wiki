@@ -2,6 +2,7 @@ The following endpoints are related to the shop and allow you to get, buy and se
 
 - [Get shop items](#get-shop-items)
 - [Get shop item by id](#get-shop-item-by-id)
+- [Buy item](#buy-item)
 
 # Get shop items
 <details open>
