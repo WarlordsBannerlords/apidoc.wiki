@@ -6,6 +6,7 @@ account's key (steam/epic/xbox key).
 - [Get account by Key](#get-account-by-key)
 - [Get active character](#get-active-character)
 - [Set active character](#set-active-character)
+- [Get active character value](#get-active-character-value)
 - [Get account clan](#get-account-clan)
 
 
@@ -20,7 +21,7 @@ GET /api/v1/accounts
 ## Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/accounts"
+--url "http://<HOST>:<PORT>/api/v1/accounts"
 ```
 
 ## Example response
@@ -111,7 +112,7 @@ GET /api/v1/accounts/:id
 ## Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/accounts/<accountId>"
+--url "http://<HOST>:<PORT>/api/v1/accounts/<accountId>"
 ```
 
 ## Example response
@@ -199,7 +200,7 @@ GET /api/v1/accounts/key/:key
 ## Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/accounts/key/<accountKey>"
+--url "http://<HOST>:<PORT>/api/v1/accounts/key/<accountKey>"
 ```
 
 ## Example response
@@ -287,7 +288,7 @@ GET /api/v1/accounts/:id/characters/active
 ## Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/accounts/<accountId>/characters/active"
+--url "http://<HOST>:<PORT>/api/v1/accounts/<accountId>/characters/active"
 ```
 
 ## Example response
@@ -366,7 +367,7 @@ PUT /api/v1/accounts/:id/characters/active
 curl --request PUT \
 --header "Authorization: Bearer <JWT Token>" \
 --header "Content-Type: application/json" \
---url "http://212.125.27.119:1323/api/v1/accounts/<AccountId>/characters/active" \
+--url "http://<HOST>:<PORT>/api/v1/accounts/<AccountId>/characters/active" \
 --data '{ "characterId":"<characterId>" }'
 ```
 
@@ -443,7 +444,7 @@ GET /api/v1/accounts/:id/clan
 ```shell
 curl --request GET \
 --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/accounts/<AccountId>/clan"
+--url "http://<HOST>:<PORT>/api/v1/accounts/<AccountId>/clan"
 ```
 
 ## Example response
@@ -483,6 +484,40 @@ curl --request GET \
 
 ## History
 > - 2024-03-10: Documentation Added.
+
+</details>
+
+# Get active character value
+<details open>
+<summary>Gets the total value of an account's active character equipped items.</summary>
+
+```plaintext
+GET /api/v1/accounts/:id/characters/active/value
+```
+
+## URL parameters
+| Attribute | Type   | Required | Description              |
+|-----------|--------|----------|--------------------------|
+| `id`      | string | Yes      | Unique id of the account |
+
+## Example request
+```shell
+curl --header "Authorization: Bearer <JWT Token>" \
+--url "http://<HOST>:<PORT>/api/v1/accounts/65cfdf83e1fe95a8455264c8/characters/active/value"
+```
+
+## Example response
+```json
+340
+```
+
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if query of the account fails.
+- `500: Internal Server Error` if an issue occurred while querying items.
+
+## History
+> - 2024-03-23: Documentation and API added.
 
 </details>
 
