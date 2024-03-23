@@ -24,7 +24,7 @@ The currently supported filters are:
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/shop" \
+--url "http://<HOST>:<PORT>/api/v1/shop" \
 --data '{"filter":{"type":"HeadArmor"},"page": 1,"pageSize":1}'
 ```
 
@@ -33,7 +33,7 @@ curl --request GET \
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/shop" \
+--url "http://<HOST>:<PORT>/api/v1/shop" \
 --data '{"page": 2,"pageSize":25}'
 ```
 
@@ -42,7 +42,7 @@ curl --request GET \
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/shop" \
+--url "http://<HOST>:<PORT>/api/v1/shop" \
 --data '{"filter": {"type": "HeadArmor"}}'
 ```
 
@@ -51,7 +51,7 @@ curl --request GET \
 curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
---url "http://212.125.27.119:1323/api/v1/shop" \
+--url "http://<HOST>:<PORT>/api/v1/shop" \
 --data '{"filter": {"subtype": "body_armor"}, "page": 1}'
 ```
 
