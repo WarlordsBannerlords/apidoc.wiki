@@ -287,8 +287,8 @@ curl --request POST \
 - `500: Internal Server Error` if query fails.
 
 ## History
-> - 2024-03-23: Documentation Added.
 > - 2024-03-23: Modified target item input to `targetItem` from `target-item`.
+> - 2024-03-23: Documentation Added.
 
 </details>
 
