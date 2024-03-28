@@ -18,13 +18,21 @@ account's key (steam/epic/xbox key).
 GET /api/v1/accounts
 ```
 
-## Example request
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/accounts"
 ```
 
-## Example response
+### Example response
 ```json
 [
   {
@@ -85,13 +93,9 @@ curl --header "Authorization: Bearer <JWT Token>" \
 ]
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if query fails.
-
 ## History
 > - 2024-03-10: Documentation Added.
-
+</details>
 </details>
 
 # Get account by id
@@ -107,13 +111,21 @@ GET /api/v1/accounts/:id
 |----------|-----------|--------|----------|--------------------------|
 | Path     | `id`      | string | Yes      | Unique id of the account |
 
-## Example request
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/accounts/<accountId>"
 ```
 
-## Example response
+### Example response
 ```json
 {
   "id": "123abc456def",
@@ -172,13 +184,9 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if query fails.
-
 ## History
 > - 2024-03-10: Documentation Added.
-
+</details>
 </details>
 
 # Get account by key
@@ -194,13 +202,21 @@ GET /api/v1/accounts/key/:key
 |----------|-----------|--------|----------|-----------------------------|
 | Path     | `key`     | string | Yes      | Platform key of the account |
 
-## Example request
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/accounts/key/<accountKey>"
 ```
 
-## Example response
+### Example response
 ```json
 {
   "id": "123abc456def",
@@ -259,13 +275,9 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if query fails.
-
 ## History
 > - 2024-03-10: Documentation Added.
-
+</details>
 </details>
 
 # Get active character
@@ -281,13 +293,21 @@ GET /api/v1/accounts/:id/characters/active
 |----------|-----------|--------|----------|--------------------------|
 | Path     | `id`      | string | Yes      | Unique id of the account |
 
-## Example request
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
 ```shell
 curl --header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/accounts/<accountId>/characters/active"
 ```
 
-## Example response
+### Example response
 ```json
 {
   "id": "9s7f5f98s7fg5s8",
@@ -334,13 +354,9 @@ curl --header "Authorization: Bearer <JWT Token>" \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if query fails.
-
 ## History
 > - 2024-03-10: Documentation Added.
-
+</details>
 </details>
 
 # Set active character
@@ -358,7 +374,15 @@ PUT /api/v1/accounts/:id/characters/active
 | Path     | `id`          | string | Yes      | Unique id of the account              |
 | Body     | `characterId` | string | Yes      | Unique id of the new active character |
 
-## Example request
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if request fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
 ```shell
 curl --request PUT \
 --header "Authorization: Bearer <JWT Token>" \
@@ -367,7 +391,7 @@ curl --request PUT \
 --data '{ "characterId":"<characterId>" }'
 ```
 
-## Example response
+### Example response
 ```json
 {
   "id": "9s7f5f98s7fg5s8",
@@ -414,13 +438,9 @@ curl --request PUT \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if request fails.
-
 ## History
 > - 2024-03-10: Documentation Added.
-
+</details>
 </details>
 
 # Get account clan
@@ -436,14 +456,23 @@ GET /api/v1/accounts/:id/clan
 |----------|-----------|--------|----------|--------------------------|
 | Path     | `id`      | string | Yes      | Unique id of the account |
 
-## Example request
+
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
 ```shell
 curl --request GET \
 --header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/accounts/<AccountId>/clan"
 ```
 
-## Example response
+### Example response
 ```json
 {
   "id": "65dc6c825c6e764",
@@ -474,13 +503,9 @@ curl --request GET \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if query fails.
-
 ## History
 > - 2024-03-10: Documentation Added.
-
+</details>
 </details>
 
 # Get active character value
@@ -496,23 +521,27 @@ GET /api/v1/accounts/:id/characters/active/value
 |----------|-----------|--------|----------|--------------------------|
 | Path     | `id`      | string | Yes      | Unique id of the account |
 
-## Example request
-```shell
-curl --header "Authorization: Bearer <JWT Token>" \
---url "http://<HOST>:<PORT>/api/v1/accounts/65cfdf83e1fe95a8455264c8/characters/active/value"
-```
-
-## Example response
-```json
-340
-```
-
 ## Response codes
 - `200: OK` if successful.
 - `400: Bad Request` if query of the account fails.
 - `500: Internal Server Error` if an issue occurred while querying items.
 
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
+```shell
+curl --header "Authorization: Bearer <JWT Token>" \
+--url "http://<HOST>:<PORT>/api/v1/accounts/65cfdf83e1fe95a8455264c8/characters/active/value"
+```
+
+### Example response
+```json
+340
+```
+
 ## History
 > - 2024-03-23: Documentation and API added.
-
+</details>
 </details>
