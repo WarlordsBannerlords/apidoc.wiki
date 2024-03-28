@@ -169,8 +169,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
         "equipped_item4": "default_equipped4",
         "equipped_item5": "default_equipped5"
       }
-    },
-    {}
+    }
   ]
 }
 ```
