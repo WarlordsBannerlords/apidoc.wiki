@@ -79,11 +79,9 @@ curl --header "Authorization: Bearer <JWT Token>" \
           "equipped_item4": "default_equipped4",
           "equipped_item5": "default_equipped5"
         }
-      },
-      {}
+      }
     ]
-  },
-  {}
+  }
 ]
 ```
 
@@ -104,10 +102,10 @@ curl --header "Authorization: Bearer <JWT Token>" \
 GET /api/v1/accounts/:id
 ```
 
-## URL parameters
-| Attribute | Type   | Required | Description              |
-|-----------|--------|----------|--------------------------|
-| `id`      | string | Yes      | Unique id of the account |
+## Parameters
+| Position | Attribute | Type   | Required | Description              |
+|----------|-----------|--------|----------|--------------------------|
+| Path     | `id`      | string | Yes      | Unique id of the account |
 
 ## Example request
 ```shell
@@ -191,10 +189,10 @@ curl --header "Authorization: Bearer <JWT Token>" \
 GET /api/v1/accounts/key/:key
 ```
 
-## URL parameters
-| Attribute | Type   | Required | Description                 |
-|-----------|--------|----------|-----------------------------|
-| `key`     | string | Yes      | Platform key of the account |
+## Parameters
+| Position | Attribute | Type   | Required | Description                 |
+|----------|-----------|--------|----------|-----------------------------|
+| Path     | `key`     | string | Yes      | Platform key of the account |
 
 ## Example request
 ```shell
@@ -256,8 +254,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
         "equipped_item4": "default_equipped4",
         "equipped_item5": "default_equipped5"
       }
-    },
-    {}
+    }
   ]
 }
 ```
@@ -279,10 +276,10 @@ curl --header "Authorization: Bearer <JWT Token>" \
 GET /api/v1/accounts/:id/characters/active
 ```
 
-## URL parameters
-| Attribute | Type   | Required | Description              |
-|-----------|--------|----------|--------------------------|
-| `id`      | string | Yes      | Unique id of the account |
+## Parameters
+| Position | Attribute | Type   | Required | Description              |
+|----------|-----------|--------|----------|--------------------------|
+| Path     | `id`      | string | Yes      | Unique id of the account |
 
 ## Example request
 ```shell
@@ -494,10 +491,10 @@ curl --request GET \
 GET /api/v1/accounts/:id/characters/active/value
 ```
 
-## URL parameters
-| Attribute | Type   | Required | Description              |
-|-----------|--------|----------|--------------------------|
-| `id`      | string | Yes      | Unique id of the account |
+## Parameters
+| Position | Attribute | Type   | Required | Description              |
+|----------|-----------|--------|----------|--------------------------|
+| Path     | `id`      | string | Yes      | Unique id of the account |
 
 ## Example request
 ```shell
@@ -521,5 +518,7 @@ curl --header "Authorization: Bearer <JWT Token>" \
 </details>
 
 # Page History
-> - 2024-03-10: Documentation Added.
+> - 2024-03-28: Updated parameters with position in table.
 > - 2024-03-22: Page moved to Github wiki.
+> - 2024-03-10: Documentation Added.
+
