@@ -6,6 +6,7 @@ The following endpoints are related to the shop and allow you to get, buy and se
 - [Sell item](#sell-item)
 
 # Get shop items
+
 <details open>
 <summary>Gets the shop items based on an optionally passed filter.</summary>
 
@@ -13,23 +14,39 @@ The following endpoints are related to the shop and allow you to get, buy and se
 GET /api/v1/shop
 ```
 
-The endpoint also support optional pagination.  
-The currently supported filters are:
-- type
-- subtype
+## Parameters
 
+| Position | Attribute  | Type   | Required | Default              | Description                           |
+|----------|------------|--------|----------|----------------------|---------------------------------------|
+| Body     | `filter`   | Object | No       | { }                  | Object mapping the desired filters    |
+| `filter` | `type`     | String | No       |                      | Type of the desired items             |
+| `filter` | `subtype`  | String | No       |                      | Subtype of the desired items          |
+| Body     | `page`     | Number | No       | 1, if `pageSize` set | Which page of `pageSize` is returned. |
+| Body     | `pageSize` | Number | No       | 100, if `page` set   | Amount of items per returned.         |
 
-## Example requests
+## Response codes
+
+- `200: OK` if successful.
+- `400: Bad Request` if the request body was invalid.
+- `500: Internal Server Error` if an issue occurred during the querying process.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
 - Get all shop items
+
 ```shell
 curl --request GET \
---header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
---url "http://<HOST>:<PORT>/api/v1/shop" \
---data '{"filter":{"type":"HeadArmor"},"page": 1,"pageSize":1}'
+--url "http://<HOST>:<PORT>/api/v1/shop"
 ```
 
 - Get the second page of all items, with max 25 items per page.
+
 ```shell
 curl --request GET \
 --header "Content-Type: application/json" \
@@ -38,7 +55,8 @@ curl --request GET \
 --data '{"page": 2,"pageSize":25}'
 ```
 
-- Gets all items with type 'head armor'
+- Gets all items with type 'HeadArmor'
+
 ```shell
 curl --request GET \
 --header "Content-Type: application/json" \
@@ -47,7 +65,8 @@ curl --request GET \
 --data '{"filter": {"type": "HeadArmor"}}'
 ```
 
-- Gets the first 100 items with subtype body_armor
+- Gets the first 100 items with subtype 'body_armor'
+
 ```shell
 curl --request GET \
 --header "Content-Type: application/json" \
@@ -56,7 +75,18 @@ curl --request GET \
 --data '{"filter": {"subtype": "body_armor"}, "page": 1}'
 ```
 
-## Example response
+- Gets the first 50 items.
+
+```shell
+curl --request GET \
+--header "Content-Type: application/json" \
+--header "Authorization: Bearer <JWT Token>" \
+--url "http://<HOST>:<PORT>/api/v1/shop" \
+--data '{"pageSize":50}'
+```
+
+### Example response
+
 ```json
 [
   {
@@ -99,17 +129,15 @@ curl --request GET \
 ]
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if the request body was invalid.
-- `500: Internal Server Error` if an issue occurred during the querying process.
-
 ## History
-> - 2024-03-23: Documentation Added.
 
+> - 2024-03-28: `page` now defaults to 1 if pageSize is set alone.
+> - 2024-03-23: Documentation Added.
+</details>
 </details>
 
 # Get shop item by id
+
 <details open>
 <summary>Gets an item, using its unique string identifier</summary>
 
@@ -117,14 +145,32 @@ curl --request GET \
 GET /api/v1/shop/:item-id
 ```
 
-## Example requests
+## Parameters
+
+| Position | Attribute | Type   | Required | Description           |
+|----------|-----------|--------|----------|-----------------------|
+| Path     | `item-id` | string | Yes      | Unique id of the item |
+
+## Response codes
+
+- `200: OK` if successful.
+- `500: Internal Server Error` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
 ```shell
 curl --request GET \
 --header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/shop/mp_mail_shoulders"
 ```
 
-## Example response
+### Example response
+
 ```json
 {
   "id": "mp_mail_shoulders",
@@ -147,16 +193,14 @@ curl --request GET \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `500: Internal Server Error` if query fails.
-
 ## History
-> - 2024-03-23: Documentation Added.
 
+> - 2024-03-23: Documentation Added.
+</details>
 </details>
 
 # Buy item
+
 <details open>
 <summary>Buys an item for an account's active character, lowering the account's balance by the item's value.</summary>
 
@@ -164,7 +208,27 @@ curl --request GET \
 POST /api/v1/shop/buy
 ```
 
-## Example requests
+## Parameters
+
+| Position | Attribute    | Type   | Required | Description                  |
+|----------|--------------|--------|----------|------------------------------|
+| Body     | `userId`     | string | Yes      | Unique id of the account     |
+| Body     | `targetItem` | string | Yes      | Unique id of the item to buy |
+
+## Response codes
+
+- `200: OK` if successful.
+- `400: Bad request` if body sent is invalid.
+- `401: Unauthorized` if token authorization doesn't fit request.
+- `500: Internal Server Error` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
 ```shell
 curl --request POST \
 --header "Content-Type: application/json" \
@@ -173,7 +237,8 @@ curl --request POST \
 --data '{"userId":"65d3ee5e9818b2ed9496d499","targetItem":"mp_desert_helmet"}'
 ```
 
-## Example response
+### Example response
+
 ```json
 {
   "id": "65d3ee5e9818b2ed9496d499",
@@ -281,19 +346,15 @@ curl --request POST \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad request` if body sent is invalid.
-- `401: Unauthorized` if token authorization doesn't fit request.
-- `500: Internal Server Error` if query fails.
-
 ## History
+
 > - 2024-03-23: Modified target item input to `targetItem` from `target-item`.
 > - 2024-03-23: Documentation Added.
-
+</details>
 </details>
 
 # Sell item
+
 <details open>
 <summary>Sell an item for an account's active character, increasing the account's balance by half item's value (floored), up to the maximum allowed amount.</summary>
 
@@ -301,7 +362,27 @@ curl --request POST \
 POST /api/v1/shop/sell
 ```
 
-## Example requests
+## Parameters
+
+| Position | Attribute    | Type   | Required | Description                   |
+|----------|--------------|--------|----------|-------------------------------|
+| Body     | `userId`     | string | Yes      | Unique id of the account      |
+| Body     | `targetItem` | string | Yes      | Unique id of the item to sell |
+
+## Response codes
+
+- `200: OK` if successful.
+- `400: Bad request` if body sent is invalid.
+- `401: Unauthorized` if token authorization doesn't fit request.
+- `500: Internal Server Error` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
 ```shell
 curl --request POST \
 --header "Content-Type: application/json" \
@@ -310,7 +391,8 @@ curl --request POST \
 --data '{"userId":"65d3ee5e9818b2ed9496d499","targetItem":"mp_desert_helmet"}'
 ```
 
-## Example response
+### Example response
+
 ```json
 {
   "id": "65d3ee5e9818b2ed9496d499",
@@ -366,7 +448,7 @@ curl --request POST \
         "items": [
           "default_item1",
           "default_item2",
-          "default_item3",
+          "default_item3"
         ]
       }
     },
@@ -417,17 +499,10 @@ curl --request POST \
 }
 ```
 
-## Response codes
-- `200: OK` if successful.
-- `400: Bad request` if body sent is invalid.
-- `401: Unauthorized` if token authorization doesn't fit request.
-- `500: Internal Server Error` if query fails.
-
 ## History
+
 > - 2024-03-23: Modified target item input to `targetItem` from `target-item`.
 > - 2024-03-23: Documentation Added.
 
 </details>
-
-# Page History
-> - 2024-03-22: Documentation Added.
+</details>
