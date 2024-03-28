@@ -516,9 +516,3 @@ curl --header "Authorization: Bearer <JWT Token>" \
 > - 2024-03-23: Documentation and API added.
 
 </details>
-
-# Page History
-> - 2024-03-28: Updated parameters with position in table.
-> - 2024-03-22: Page moved to Github wiki.
-> - 2024-03-10: Documentation Added.
-
