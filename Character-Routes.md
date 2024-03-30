@@ -12,13 +12,9 @@ The following endpoints are related to the shop and allow you to get, buy and se
 - [Delete character](#delete-character)
 
 # Get account characters
-
-<details open>
-<summary>Gets the list of all characters associated to an account</summary>
-
 > [!Warning]
 > <details>
-> <summary>Deprecation</summary>
+> <summary>Deprecation warning</summary>
 >
 > This endpoint is deprecated and will be removed in the near future, please use the other one.
 > ```cli
@@ -29,6 +25,9 @@ The following endpoints are related to the shop and allow you to get, buy and se
 > |----------|-----------|--------|----------|--------------------------|
 > | Path     | `Id`      | string | Yes      | Unique id of the account |
 > </details>
+
+<details open>
+<summary>Gets the list of all characters associated to an account</summary>
 
 ```cli
 GET /api/v1/characters
