@@ -443,6 +443,44 @@ curl --request PUT \
 </details>
 </details>
 
+# Get active character value
+<details open>
+<summary>Gets the total value of an account's active character equipped items.</summary>
+
+```plaintext
+GET /api/v1/accounts/:id/characters/active/value
+```
+
+## Parameters
+| Position | Attribute | Type   | Required | Description              |
+|----------|-----------|--------|----------|--------------------------|
+| Path     | `id`      | string | Yes      | Unique id of the account |
+
+## Response codes
+- `200: OK` if successful.
+- `400: Bad Request` if query of the account fails.
+- `500: Internal Server Error` if an issue occurred while querying items.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+### Example request
+```shell
+curl --header "Authorization: Bearer <JWT Token>" \
+--url "http://<HOST>:<PORT>/api/v1/accounts/65cfdf83e1fe95a8455264c8/characters/active/value"
+```
+
+### Example response
+```json
+340
+```
+
+## History
+> - 2024-03-23: Documentation and API added.
+</details>
+</details>
+
 # Get account clan
 <details open>
 <summary>Gets the clan associated with an account.</summary>
@@ -505,43 +543,5 @@ curl --request GET \
 
 ## History
 > - 2024-03-10: Documentation Added.
-</details>
-</details>
-
-# Get active character value
-<details open>
-<summary>Gets the total value of an account's active character equipped items.</summary>
-
-```plaintext
-GET /api/v1/accounts/:id/characters/active/value
-```
-
-## Parameters
-| Position | Attribute | Type   | Required | Description              |
-|----------|-----------|--------|----------|--------------------------|
-| Path     | `id`      | string | Yes      | Unique id of the account |
-
-## Response codes
-- `200: OK` if successful.
-- `400: Bad Request` if query of the account fails.
-- `500: Internal Server Error` if an issue occurred while querying items.
-
-<details>
-<summary>More details</summary>
-
-## Examples
-### Example request
-```shell
-curl --header "Authorization: Bearer <JWT Token>" \
---url "http://<HOST>:<PORT>/api/v1/accounts/65cfdf83e1fe95a8455264c8/characters/active/value"
-```
-
-### Example response
-```json
-340
-```
-
-## History
-> - 2024-03-23: Documentation and API added.
 </details>
 </details>
