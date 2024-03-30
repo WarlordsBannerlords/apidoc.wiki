@@ -1,0 +1,217 @@
+The following endpoints are related to the shop and allow you to get, buy and sell items.
+
+- [Get account characters](#get-account-characters)
+- [Get character](#get-character)
+- [Get character inventory](#get-inventory)
+- [Update name](#update-name)
+- [Update attributes](#update-attributes)
+- [Update skills](#update-skills)
+- [Update proficiencies](#update-proficiencies)
+- [Update preset](#update-preset)
+- [Create character](#create-character)
+- [Delete character](#delete-character)
+
+# Get account characters
+
+<details open>
+<summary>Gets the list of all characters associated to an account</summary>
+
+> [!Warning]
+> <details>
+> <summary>Deprecation</summary>
+>
+> This endpoint is deprecated and will be removed in the near future, please use the other one.
+> ```cli
+> GET /api/v1/accounts/:id/characters
+> ```
+>
+> | Position | Attribute | Type   | Required | Description              |
+> |----------|-----------|--------|----------|--------------------------|
+> | Path     | `Id`      | string | Yes      | Unique id of the account |
+> </details>
+
+```cli
+GET /api/v1/characters
+```
+
+## Parameters
+
+| Position | Attribute   | Type   | Required | Description              |
+|----------|-------------|--------|----------|--------------------------|
+| Body     | `accountId` | string | Yes      | Unique id of the account |
+
+## Response codes
+
+- `200: OK` if successful.
+- `400: Bad request` if body sent is invalid.
+- `401: Unauthorized` if token authorization doesn't fit request.
+- `500: Internal Server Error` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
+```shell
+curl --request GET \
+--header "Content-Type: application/json" \
+--header "Authorization: Bearer JWT Token" \
+--url "http://<HOST>:<PORT>/api/v1/characters" \
+--data '{ "accountId": "65cfdf83e1fe95a8455264c8" }'
+```
+
+### Example response
+
+```json
+[
+  {
+    "id": "65dd1a72fa45e8a7ca24d37c",
+    "name": "Thyrell",
+    "statistics": {
+      "kills": 0,
+      "deaths": 0,
+      "assists": 0
+    },
+    "attributes": {
+      "strength": 21,
+      "agility": 15
+    },
+    "skills": {
+      "ironflesh": 7,
+      "power_strike": 7,
+      "power_draw": 0,
+      "reloading": 0,
+      "shield": 0,
+      "athletics": 3,
+      "riding": 0,
+      "training": 5
+    },
+    "proficiencies": {
+      "one_handed": 10,
+      "two_handed": 0,
+      "polearms": 5,
+      "archery": 0,
+      "throwing": 0,
+      "crossbows": 0
+    },
+    "inventory": {
+      "head_item": "mp_visored_helmet_over_mail_coif",
+      "shoulder_item": "mp_pauldron_cape_a",
+      "body_item": "mp_coat_of_plates_over_mail",
+      "foot_item": "mp_leather_shoes",
+      "hand_item": "mp_lamellar_plate_gauntlets",
+      "equipped_item1": "mp_vlandian_arming_sword",
+      "equipped_item2": "mp_heavy_heater_shield",
+      "equipped_item3": "mp_fast_short_bow",
+      "equipped_item4": "mp_arrows_bodkin_extra",
+      "mount": "mp_vlandia_horse_war",
+      "harness": "mp_chain_horse_harness",
+      "items": [
+        "mp_visored_helmet_over_mail_coif",
+        "mp_pauldron_cape_a",
+        "mp_coat_of_plates_over_mail",
+        "mp_leather_shoes",
+        "mp_lamellar_plate_gauntlets",
+        "mp_vlandian_arming_sword",
+        "mp_heavy_heater_shield",
+        "mp_fast_short_bow",
+        "mp_arrows_bodkin_extra",
+        "mp_vlandia_horse_war",
+        "mp_chain_horse_harness"
+      ]
+    }
+  },
+  {
+    "id": "65e1bc6bfa45e8a7ca24d381",
+    "name": "Thyrell1",
+    "statistics": {
+      "kills": 0,
+      "deaths": 0,
+      "assists": 0
+    },
+    "attributes": {
+      "strength": 6,
+      "agility": 6
+    },
+    "skills": {
+      "ironflesh": 0,
+      "power_strike": 0,
+      "power_draw": 0,
+      "reloading": 0,
+      "shield": 0,
+      "athletics": 0,
+      "riding": 0,
+      "training": 0
+    },
+    "proficiencies": {
+      "one_handed": 0,
+      "two_handed": 0,
+      "polearms": 0,
+      "archery": 0,
+      "throwing": 0,
+      "crossbows": 0
+    },
+    "inventory": {
+      "body_item": "mp_burlap_sack_dress",
+      "foot_item": "mp_leather_shoes",
+      "equipped_item1": "mp_vlandian_sickle",
+      "items": [
+        "mp_burlap_sack_dress",
+        "mp_leather_shoes",
+        "mp_vlandian_sickle"
+      ]
+    }
+  },
+  {
+    "id": "660034a135b4e86b901a2429",
+    "name": "Qokujo",
+    "statistics": {
+      "kills": 0,
+      "deaths": 0,
+      "assists": 0
+    },
+    "attributes": {
+      "strength": 24,
+      "agility": 12
+    },
+    "skills": {
+      "ironflesh": 8,
+      "power_strike": 6,
+      "power_draw": 0,
+      "reloading": 0,
+      "shield": 0,
+      "athletics": 4,
+      "riding": 0,
+      "training": 4
+    },
+    "proficiencies": {
+      "one_handed": 8,
+      "two_handed": 0,
+      "polearms": 4,
+      "archery": 0,
+      "throwing": 0,
+      "crossbows": 0
+    },
+    "inventory": {
+      "body_item": "mp_burlap_sack_dress",
+      "foot_item": "mp_leather_shoes",
+      "equipped_item1": "mp_vlandian_sickle",
+      "items": [
+        "mp_burlap_sack_dress",
+        "mp_leather_shoes",
+        "mp_vlandian_sickle"
+      ]
+    }
+  }
+]
+```
+
+## History
+
+> - 2024-03-30: Added deprecation warning and new endpoint.
+> - 2024-03-30: Documentation Added.
+
+</details>
+</details>
