@@ -12,6 +12,7 @@ The following endpoints are related to the shop and allow you to get, buy and se
 - [Delete character](#delete-character)
 
 # Get account characters
+
 > [!Warning]
 > <details>
 > <summary>Deprecation warning</summary>
@@ -23,7 +24,7 @@ The following endpoints are related to the shop and allow you to get, buy and se
 >
 > | Position | Attribute | Type   | Required | Description              |
 > |----------|-----------|--------|----------|--------------------------|
-> | Path     | `Id`      | string | Yes      | Unique id of the account |
+> | Path     | `id`      | string | Yes      | Unique id of the account |
 > </details>
 
 <details open>
@@ -211,6 +212,181 @@ curl --request GET \
 
 > - 2024-03-30: Added deprecation warning and new endpoint.
 > - 2024-03-30: Documentation Added.
+
+</details>
+</details>
+
+# Get character inventory
+
+> [!Warning]
+> <details>
+> <summary>Deprecation warning</summary>
+>
+> This endpoint is deprecated and will be removed in the near future, please use the other one.
+> ```cli
+> GET /api/v1/accounts/:id/characters/:characterID/inventory
+> ```
+>
+> | Position | Attribute     | Type   | Required | Description                |
+> |----------|---------------|--------|----------|----------------------------|
+> | Path     | `id`          | string | Yes      | Unique id of the account   |
+> | Path     | `characterID` | string | Yes      | Unique id of the character |
+> </details>
+
+<details open>
+<summary>Gets the inventory of a character</summary>
+
+```cli
+GET /api/v1/characters/inventory
+```
+
+## Parameters
+
+| Position | Attribute     | Type   | Required | Description                |
+|----------|---------------|--------|----------|----------------------------|
+| Body     | `accountId`   | string | Yes      | Unique id of the account   |
+| Body     | `characterId` | string | Yes      | Unique id of the character |
+
+## Response codes
+
+- `200: OK` if successful.
+- `400: Bad request` if body sent is invalid.
+- `401: Unauthorized` if token authorization doesn't fit request.
+- `500: Internal Server Error` if query fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
+```shell
+curl --request GET \
+--header "Content-Type: application/json" \
+--header "Authorization: Bearer JWT Token" \
+--url "http://<HOST>:<PORT>/api/v1/characters/inventory" \
+--data '{ "accountId": "65cfdf83e1fe95a8455264c8", characterId: "65e1bc6bfa45e8a7ca24d381" }'
+```
+
+### Example response
+
+```json
+{
+  "HeadItem": {},
+  "ShoulderItem": {},
+  "BodyItem": {
+    "id": "mp_burlap_sack_dress",
+    "name": "{=IuD9SaQM}Burlap Dress",
+    "type": "BodyArmor",
+    "value": 1,
+    "weight": 0.5,
+    "difficulty": "0",
+    "ItemComponent": {
+      "Armor": {
+        "body_armor": 1,
+        "leg_armor": 1,
+        "material_type": "Cloth"
+      }
+    },
+    "Flags": {
+      "Civilian": true,
+      "UseTeamColor": true
+    },
+    "culture": "Culture.looters"
+  },
+  "FootItem": {
+    "id": "mp_leather_shoes",
+    "name": "{=Kgnm0FkE}Leather Shoes",
+    "type": "LegArmor",
+    "value": 1,
+    "weight": 0.7,
+    "ItemComponent": {
+      "Armor": {
+        "leg_armor": 3,
+        "covers_legs": true,
+        "material_type": "Leather"
+      }
+    },
+    "Flags": {},
+    "culture": "Culture.neutral_culture"
+  },
+  "HandItem": {},
+  "EquippedItem1": {
+    "id": "mp_vlandian_sickle",
+    "name": "{=4wdgiTta}Sickle",
+    "type": "OneHandedSword",
+    "value": 1,
+    "weight": 1.1,
+    "Flags": {},
+    "culture": "Culture.neutral_culture",
+    "swing_damage": 51,
+    "swing_speed": 97,
+    "thrust_speed": 93
+  },
+  "EquippedItem2": {},
+  "EquippedItem3": {},
+  "EquippedItem4": {},
+  "EquippedItem5": {},
+  "Mount": {},
+  "Harness": {},
+  "Items": [
+    {
+      "id": "mp_burlap_sack_dress",
+      "name": "{=IuD9SaQM}Burlap Dress",
+      "type": "BodyArmor",
+      "value": 1,
+      "weight": 0.5,
+      "difficulty": "0",
+      "ItemComponent": {
+        "Armor": {
+          "body_armor": 1,
+          "leg_armor": 1,
+          "material_type": "Cloth"
+        }
+      },
+      "Flags": {
+        "Civilian": true,
+        "UseTeamColor": true
+      },
+      "culture": "Culture.looters"
+    },
+    {
+      "id": "mp_leather_shoes",
+      "name": "{=Kgnm0FkE}Leather Shoes",
+      "type": "LegArmor",
+      "value": 1,
+      "weight": 0.7,
+      "ItemComponent": {
+        "Armor": {
+          "leg_armor": 3,
+          "covers_legs": true,
+          "material_type": "Leather"
+        }
+      },
+      "Flags": {},
+      "culture": "Culture.neutral_culture"
+    },
+    {
+      "id": "mp_vlandian_sickle",
+      "name": "{=4wdgiTta}Sickle",
+      "type": "OneHandedSword",
+      "value": 1,
+      "weight": 1.1,
+      "Flags": {},
+      "culture": "Culture.neutral_culture",
+      "swing_damage": 51,
+      "swing_speed": 97,
+      "thrust_speed": 93
+    }
+  ]
+}
+```
+
+## History
+
+> - 2024-04-01: Added deprecation warning and new endpoint.
+> - 2024-04-01: Documentation Added.
 
 </details>
 </details>
