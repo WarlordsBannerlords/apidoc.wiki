@@ -59,12 +59,28 @@ curl --request POST \
 
 ### Example response
 
+#### 200: Success
+This request does not send back any response content on a success
+
+#### 500: Sent with an empty array
 ```json
-{}
+"must provide at least one element in input slice"
 ```
+
+#### 401: Sent with an unauthorized token
+```json
+"you don't have access to this endpoint"
+```
+
+#### 400: Sent with a string instead of number in balance field
+```json
+"code=400, message=Unmarshal type error: expected=int32, got=string, field=balance, offset=41, internal=json: cannot unmarshal string into Go struct field .balance of type int32"
+```
+
 
 ## History
 
+> - 2024-04-01: Added failure examples.
 > - 2024-04-01: Added deprecation warning and new endpoint.
 > - 2024-04-01: Documentation Added.
 
