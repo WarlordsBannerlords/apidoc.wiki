@@ -57,7 +57,7 @@ GET /api/v1/characters
 ```shell
 curl --request GET \
 --header "Content-Type: application/json" \
---header "Authorization: Bearer JWT Token" \
+--header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/characters" \
 --data '{ "accountId": "65cfdf83e1fe95a8455264c8" }'
 ```
@@ -264,7 +264,7 @@ GET /api/v1/characters/inventory
 ```shell
 curl --request GET \
 --header "Content-Type: application/json" \
---header "Authorization: Bearer JWT Token" \
+--header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/characters/inventory" \
 --data '{ "accountId": "65cfdf83e1fe95a8455264c8", characterId: "65e1bc6bfa45e8a7ca24d381" }'
 ```
