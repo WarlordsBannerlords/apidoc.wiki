@@ -1,5 +1,7 @@
 The following endpoints are for bulk changes, used by the game server and/or admins.
 
+- [Increment accounts' balance](#increment-accounts-balance)
+
 # Increment accounts' balance
 
 > [!Warning]

@@ -3,6 +3,7 @@
 - [Account]
 - [Character]
 - [Shop]
+- [Bulk]
 
 
 
@@ -15,3 +16,4 @@
 [Account]:Account-Routes
 [Character]:Character-Routes
 [Shop]:Shop-Routes
+[Bulk]:Bulk-Routes
