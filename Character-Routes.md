@@ -1,8 +1,12 @@
 The following endpoints are related to the shop and allow you to get, buy and sell items.
 
 - [Get account characters](#get-account-characters)
+- [Get character inventory](#get-character-inventory)
+- [Equip Item](#equip-item)
+- [Unequip Item](#unequip-item)
+
+## Undocumented endpoints
 - [Get character](#get-character)
-- [Get character inventory](#get-inventory)
 - [Update name](#update-name)
 - [Update attributes](#update-attributes)
 - [Update skills](#update-skills)
@@ -266,7 +270,7 @@ curl --request GET \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT Token>" \
 --url "http://<HOST>:<PORT>/api/v1/characters/inventory" \
---data '{ "accountId": "65cfdf83e1fe95a8455264c8", characterId: "65e1bc6bfa45e8a7ca24d381" }'
+--data '{ "accountId": "65cfdf83e1fe95a8455264c8", "characterId": "65e1bc6bfa45e8a7ca24d381" }'
 ```
 
 ### Example response
@@ -387,6 +391,243 @@ curl --request GET \
 
 > - 2024-04-01: Added deprecation warning and new endpoint.
 > - 2024-04-01: Documentation Added.
+
+</details>
+</details>
+
+# Equip Item
+
+<details open>
+<summary>Equips an item to the character's inventory</summary>
+
+```cli
+GET /api/v1/characters/equip
+```
+
+## Parameters
+
+| Position | Attribute     | Type   | Required | Description                    |
+|----------|---------------|--------|----------|--------------------------------|
+| Body     | `accountId`   | string | Yes      | Unique id of the account       |
+| Body     | `characterId` | string | Yes      | Unique id of the character     |
+| Body     | `itemId`      | string | Yes      | Unique id of the item to equip |
+
+## Response codes
+
+- `200: OK` if successful.
+- `400: Bad request` if body sent is invalid.
+- `400: Bad request` if body characterId doesn't exist on account.
+- `400: Bad request` if itemId doesn't exist.
+- `401: Unauthorized` if token authorization doesn't fit request.
+- `500: Internal Server Error` if request fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
+```shell
+curl --request GET \
+--header "Content-Type: application/json" \
+--header "Authorization: Bearer <JWT Token>" \
+--url "http://<HOST>:<PORT>/api/v1/characters/equip" \
+--data '{ "accountId":    "65cfdf83e1fe95a8455264c8",
+          "characterId":  "65dd1a72fa45e8a7ca24d37c",
+          "itemId":       "mp_hatchet_axe" \
+        }'
+```
+
+### Example response
+
+```json
+{
+  "id": "65dd1a72fa45e8a7ca24d37c",
+  "name": "Thyrell",
+  "statistics": {
+    "kills": 0,
+    "deaths": 0,
+    "assists": 0
+  },
+  "attributes": {
+    "strength": 21,
+    "agility": 15
+  },
+  "skills": {
+    "ironflesh": 7,
+    "power_strike": 7,
+    "power_draw": 0,
+    "reloading": 0,
+    "shield": 0,
+    "athletics": 3,
+    "riding": 0,
+    "training": 5
+  },
+  "proficiencies": {
+    "one_handed": 10,
+    "two_handed": 0,
+    "polearms": 5,
+    "archery": 0,
+    "throwing": 0,
+    "crossbows": 0
+  },
+  "inventory": {
+    "head_item": "mp_visored_helmet_over_mail_coif",
+    "shoulder_item": "mp_pauldron_cape_a",
+    "body_item": "mp_imperial_mail_vest",
+    "foot_item": "mp_leather_shoes",
+    "hand_item": "mp_lamellar_plate_gauntlets",
+    "equipped_item1": "mp_vlandian_arming_sword",
+    "equipped_item2": "mp_heavy_heater_shield",
+    "equipped_item3": "mp_fast_short_bow",
+    "equipped_item5": "mp_hatchet_axe",
+    "mount": "mp_vlandia_horse_war",
+    "harness": "mp_chain_horse_harness",
+    "items": [
+      "mp_visored_helmet_over_mail_coif",
+      "mp_pauldron_cape_a",
+      "mp_coat_of_plates_over_mail",
+      "mp_leather_shoes",
+      "mp_lamellar_plate_gauntlets",
+      "mp_vlandian_arming_sword",
+      "mp_heavy_heater_shield",
+      "mp_fast_short_bow",
+      "mp_arrows_bodkin_extra",
+      "mp_vlandia_horse_war",
+      "mp_chain_horse_harness",
+      "mp_hatchet_axe",
+      "mp_pointed_skullcap_over_cloth_headwrap",
+      "mp_brass_scale_shoulders",
+      "mp_imperial_mail_vest",
+      "mp_strapped_leather_bracers",
+      "mp_empire_horseman_boots"
+    ]
+  }
+}
+```
+
+## History
+
+> - 2024-04-03: Endpoint and documentation added.
+
+</details>
+</details>
+
+# Unequip Item
+
+<details open>
+<summary>Unequips an item from the character's inventory</summary>
+
+```cli
+GET /api/v1/characters/unequip
+```
+
+## Parameters
+
+| Position | Attribute     | Type   | Required | Description                      |
+|----------|---------------|--------|----------|----------------------------------|
+| Body     | `accountId`   | string | Yes      | Unique id of the account         |
+| Body     | `characterId` | string | Yes      | Unique id of the character       |
+| Body     | `itemId`      | string | Yes      | Unique id of the item to unequip |
+
+## Response codes
+
+- `200: OK` if successful.
+- `400: Bad request` if body sent is invalid.
+- `400: Bad request` if body characterId doesn't exist on account.
+- `400: Bad request` if itemId doesn't exist.
+- `401: Unauthorized` if token authorization doesn't fit request.
+- `500: Internal Server Error` if request fails.
+
+<details>
+<summary>More details</summary>
+
+## Examples
+
+### Example requests
+
+```shell
+curl --request GET \
+--header "Content-Type: application/json" \
+--header "Authorization: Bearer <JWT Token>" \
+--url "http://<HOST>:<PORT>/api/v1/characters/unequip" \
+--data '{ "accountId":    "65cfdf83e1fe95a8455264c8",
+          "characterId":  "65dd1a72fa45e8a7ca24d37c",
+          "itemId":       "mp_hatchet_axe" \
+        }'
+```
+
+### Example response
+
+```json
+{
+  "id": "65dd1a72fa45e8a7ca24d37c",
+  "name": "Thyrell",
+  "statistics": {
+    "kills": 0,
+    "deaths": 0,
+    "assists": 0
+  },
+  "attributes": {
+    "strength": 21,
+    "agility": 15
+  },
+  "skills": {
+    "ironflesh": 7,
+    "power_strike": 7,
+    "power_draw": 0,
+    "reloading": 0,
+    "shield": 0,
+    "athletics": 3,
+    "riding": 0,
+    "training": 5
+  },
+  "proficiencies": {
+    "one_handed": 10,
+    "two_handed": 0,
+    "polearms": 5,
+    "archery": 0,
+    "throwing": 0,
+    "crossbows": 0
+  },
+  "inventory": {
+    "head_item": "mp_visored_helmet_over_mail_coif",
+    "shoulder_item": "mp_pauldron_cape_a",
+    "body_item": "mp_imperial_mail_vest",
+    "foot_item": "mp_leather_shoes",
+    "hand_item": "mp_lamellar_plate_gauntlets",
+    "equipped_item1": "mp_vlandian_arming_sword",
+    "equipped_item2": "mp_heavy_heater_shield",
+    "equipped_item3": "mp_fast_short_bow",
+    "mount": "mp_vlandia_horse_war",
+    "harness": "mp_chain_horse_harness",
+    "items": [
+      "mp_visored_helmet_over_mail_coif",
+      "mp_pauldron_cape_a",
+      "mp_coat_of_plates_over_mail",
+      "mp_leather_shoes",
+      "mp_lamellar_plate_gauntlets",
+      "mp_vlandian_arming_sword",
+      "mp_heavy_heater_shield",
+      "mp_fast_short_bow",
+      "mp_arrows_bodkin_extra",
+      "mp_vlandia_horse_war",
+      "mp_chain_horse_harness",
+      "mp_hatchet_axe",
+      "mp_pointed_skullcap_over_cloth_headwrap",
+      "mp_brass_scale_shoulders",
+      "mp_imperial_mail_vest",
+      "mp_strapped_leather_bracers",
+      "mp_empire_horseman_boots"
+    ]
+  }
+}
+```
+
+## History
+
+> - 2024-04-03: Endpoint and documentation added.
 
 </details>
 </details>
