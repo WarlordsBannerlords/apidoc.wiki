@@ -30,12 +30,12 @@ POST /api/v1/bulk/balance
 
 ## Parameters
 
-> | Position  | Attribute | Type   | Required | Description                             |
-> |-----------|-----------|--------|----------|-----------------------------------------|
-> | Body      |           | Array  | Yes      | List of individual updates              |
-> | In array  |           | Object | Yes      | Individual update                       |
-> | In object | `key`     | String | Yes      | Account key                             |
-> | In object | `balance` | Number | Yes      | Value to increment account balance with |
+| Position  | Attribute | Type   | Required | Description                             |
+|-----------|-----------|--------|----------|-----------------------------------------|
+| Body      |           | Array  | Yes      | List of individual updates              |
+| In array  |           | Object | Yes      | Individual update                       |
+| In object | `key`     | String | Yes      | Account key                             |
+| In object | `balance` | Number | Yes      | Value to increment account balance with |
 
 ## Response codes
 
