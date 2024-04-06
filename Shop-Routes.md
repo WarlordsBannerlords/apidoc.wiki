@@ -181,6 +181,8 @@ curl --request GET \
 
 ## History
 
+> - 2024-04-05: New available filtering parameters added.
+> - 2024-04-05: Added sorting functionality.
 > - 2024-03-28: `page` now defaults to 1 if pageSize is set alone.
 > - 2024-03-23: Documentation Added.
 </details>
