@@ -28,7 +28,8 @@ GET /api/v1/shop
 
 ### Filter
 
-Here is the list of accepted filters, their type and parameter name. They can all be combined, independent of order.
+Here is the list of accepted filters, their type and parameter name.  
+They can all be combined, independent of order.
 
 | Parameter name  | Type   | Description                            |
 |-----------------|--------|----------------------------------------|
@@ -47,7 +48,9 @@ Here is the list of accepted filters, their type and parameter name. They can al
 
 ### Sort
 
-Here is the list of accepted fields for sorting. Order is independent. Use 1 for Ascending and -1 for descending
+Here is the list of accepted fields for sorting.  
+Order is independent.  
+Use 1 for ascending order and -1 for descending order.
 
 | Parameter name  | Description                            |
 |-----------------|----------------------------------------|
