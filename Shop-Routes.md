@@ -20,7 +20,7 @@ GET /api/v1/shop
 |----------|------------|--------|----------|----------------------|------------------------------------------------------------|
 | Body     | `filter`   | Object | No       | { }                  | Object mapping the desired filters (See [Filter](#filter)) |
 | Body     | `page`     | Number | No       | 1, if `pageSize` set | Which page of `pageSize` is returned.                      |
-| Body     | `pageSize` | Number | No       | 100, if `page` set   | Amount of items per returned.                              |
+| Body     | `pageSize` | Number | No       | 100, if `page` set   | Amount of items per page.                                  |
 | Body     | `sort`     | Object | No       |                      | Object mapping the desired sorting (See [Sort](#sort))     |
 
 <details open>
