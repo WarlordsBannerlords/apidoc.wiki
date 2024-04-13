@@ -25,7 +25,7 @@ The following endpoints are for bulk changes, used by the game server and/or adm
 <summary>Increment a list of accounts' balance by a specified value</summary>
 
 ```cli
-POST /api/v1/bulk/balance
+POST /api/v1/bulk/increment-balance
 ```
 
 ## Parameters
